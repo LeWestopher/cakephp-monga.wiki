@@ -59,3 +59,12 @@ $users_collection = CollectionRegistry::get('Users', [
 ```
 
 This would construct the UsersCollection class with a connection to the other datasource.
+
+### Clearing the CollectionRegistry
+
+The CollectionRegistry caches instances of Collection objects by default.  If you need to clear the CollectionRegistry's cache of collections, just call the static method `clear()` on the CollectionRegistry itself:
+
+```php
+$users_collection = CollectionRegistry::get('Users'); // Users is now cached in registry
+CollectionRegistry::clear(); // All collections are now cleared from registry
+```
