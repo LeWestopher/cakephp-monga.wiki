@@ -68,3 +68,18 @@ The CollectionRegistry caches instances of Collection objects by default.  If yo
 $users_collection = CollectionRegistry::get('Users'); // Users is now cached in registry
 CollectionRegistry::clear(); // All collections are now cleared from registry
 ```
+
+### Setting the namespace for the CollectionRegisry
+
+By default, the CollectionRegistry sources classes from the `App\Model\MongoCollection` namespace.  If you want to source your Collection classes from a different location, you can use the `setNamespace()` method on the CollectionRegistry during application bootstrap:
+
+```php
+// In bootstrap.php
+CollectionRegistry::setNamespace('App\\Model\\AlternativeCollectionLocation');
+```
+
+Alternatively, if you need to swap back to the default namespace on the fly, you can use the `defaultNamespace()` method and it will reset back to the default:
+
+```php
+CollectionRegistry::defaultNamespace();
+```
