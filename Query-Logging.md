@@ -73,17 +73,13 @@ Official PHP documentation for this callback not available.
 **array $server**
 An array containing the basic information about the server that was picked.
 
-|key|value|
-|-|-|
-|hash|server hash, example: localhost:27017;-;X;56052|
-|-|-|
-|type||
-|-|-|
-|max_bson_size||
-|-|-|
-|max_message_size||
-|-|-|
-|request_id||
+| key              | value                                                              |
+|------------------|--------------------------------------------------------------------|
+| hash             | server hash, example: localhost:27017;-;X;56052                    |
+| type             | Node type (primary/secondary/mongos/arbiter): 2                    |
+| max_bson_size    | The maximum BSON Size over the wire this node accepts: 16777216    |
+| max_message_size | The maximum Message Size over the wire this node accepts: 48000000 |
+| request_id       | The request identifier for this message: 42                        |
 
 
 
