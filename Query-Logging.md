@@ -65,7 +65,7 @@ $connection = $mongodb->connect();
 The MongoLogger class callbacks map to an array of callback functions defined by the official package specification for MongoDB.  Each of these callbacks takes a set of arguments.  To view the documentation for the arguments in each callback, consult the table below.  Note that there is no official documentation page for the `onQuery()` callback, and that the array designation for `onWriteBatch()` is incorrectly defined in the official PHP spec as `log_writebatch()`.  Instead, it should be `log_batch_insert()`.  
 
 | MongoLogger Callback | PHP Context Callback | Official PHP Documentation                                                  |
-|:--------------------:|----------------------|-----------------------------------------------------------------------------|
+|----------------------|----------------------|-----------------------------------------------------------------------------|
 | onQuery()            | log_query()          | Documentation Unavailable                                                   |
 | onInsert()           | log_cmd_insert()     | [Documentation](http://php.net/manual/de/function.log-cmd-insert.php)       |
 | onDelete()           | log_cmd_delete()     | [Documentation](http://php.net/manual/de/function.log-cmd-delete.php)       |
