@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 
 As of version 0.3.0, CakeMonga now has query logging support.  To define logging callbacks, first create a class that extends the `CakeMonga\Logger\MongoLogger` class:
 
@@ -59,3 +59,5 @@ $mongodb->logger($secondary_logger);
 $mongodb->logQueries(true);
 $connection = $mongodb->connect();
 ```
+
+## Defining Callbacks
