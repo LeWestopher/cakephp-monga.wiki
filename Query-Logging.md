@@ -60,39 +60,17 @@ $mongodb->logQueries(true);
 $connection = $mongodb->connect();
 ```
 
-## Defining Callbacks
+## Callback Documentation
 
-### onQuery(array $server, $arguments, array $query_options)
+The MongoLogger class callbacks map to an array of callback functions defined by the official package specification for MongoDB.  Each of these callbacks takes a set of arguments.  To view the documentation for the arguments in each callback, consult the table below.  Note that there is no official documentation page for the `onQuery()` callback, and that the array designation for `onWriteBatch()` is incorrectly defined in the official PHP spec as `log_writebatch()`.  Instead, it should be `log_batch_insert()`.  
 
-Defines a callback for whenever the MongoDB instance is queried.  
-
-Official PHP documentation for this callback not available.
-
-#### Arguments
-
-_array $server_
-An array containing the basic information about the server that was picked.
-
-| key              | value                                                              |
-|------------------|--------------------------------------------------------------------|
-| hash             | server hash, example: localhost:27017;-;X;56052                    |
-| type             | Node type (primary/secondary/mongos/arbiter): 2                    |
-| max_bson_size    | The maximum BSON Size over the wire this node accepts: 16777216    |
-| max_message_size | The maximum Message Size over the wire this node accepts: 48000000 |
-| request_id       | The request identifier for this message: 42                        |
-
-
-
-### onInsert
-
-### onDelete
-
-### onUpdate
-
-### onBatchInsert
-
-### onReply
-
-### onGetMore
-
-### onKillCursor
+| MongoLogger Callback | PHP Context Callback | Official PHP Documentation                                                  |
+|:--------------------:|----------------------|-----------------------------------------------------------------------------|
+| onQuery()            | log_query()          | Documentation Unavailable                                                   |
+| onInsert()           | log_cmd_insert()     | [Documentation](http://php.net/manual/de/function.log-cmd-insert.php)       |
+| onDelete()           | log_cmd_delete()     | [Documentation](http://php.net/manual/de/function.log-cmd-delete.php)       |
+| onUpdate()           | log_cmd_update()     | [Documentation](http://php.net/manual/de/function.log-cmd-update.php)       |
+| onBatchInsert()      | log_batchinsert()    | [Documentation](http://docs.php.net/manual/en/function.log-write-batch.php) |
+| onReply()            | log_reply()          | [Documentation](http://php.net/manual/en/function.log-reply.php)            |
+| onGetMore()          | log_getmore()        | [Documentation](http://php.net/manual/en/function.log-getmore.php)          |
+| onKillCursor()       | log_killcursor()     | [Documentation](http://php.net/manual/en/function.log-killcursor.php)       |
