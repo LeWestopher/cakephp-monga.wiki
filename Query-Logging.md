@@ -64,6 +64,29 @@ $connection = $mongodb->connect();
 
 ### onQuery
 
+Defines a callback for whenever the MongoDB instance is queried.  
+
+Official PHP documentation for this callback not available.
+
+#### Arguments
+
+**array $server**
+An array containing the basic information about the server that was picked.
+
+|key|value|
+|-|-|
+|hash|server hash, example: localhost:27017;-;X;56052|
+|-|-|
+|type||
+|-|-|
+|max_bson_size||
+|-|-|
+|max_message_size||
+|-|-|
+|request_id||
+
+
+
 ### onInsert
 
 ### onDelete
