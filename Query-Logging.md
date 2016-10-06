@@ -39,7 +39,7 @@ $config = [
 
         'mongo_db' => [
             'className' => 'CakeMonga\Database\MongoConnection',
-            'logger' => 'App\Logger\CustomMongoLogger
+            'logger' => 'App\Logger\CustomMongoLogger'
         ]
     ]
 ];
