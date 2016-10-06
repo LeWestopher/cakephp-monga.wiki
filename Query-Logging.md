@@ -61,3 +61,19 @@ $connection = $mongodb->connect();
 ```
 
 ## Defining Callbacks
+
+### onQuery
+
+### onInsert
+
+### onDelete
+
+### onUpdate
+
+### onBatchInsert
+
+### onReply
+
+### onGetMore
+
+### onKillCursor
