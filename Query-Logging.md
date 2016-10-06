@@ -25,3 +25,33 @@ class MongoLogger
     public function onKillCursor(array $server, array $info);
 }
 ```
+
+There are a few different ways to instantiate your logger.  If using the ConnectionManager, you can define the class name of your logger attached to the 'logger' key inside of the connection's Datasource configuration.  This will cause all connections created through `ConnectionManager::get()` to be built with that logger.
+
+```php
+// In project_root/config/app.php: 
+
+'Datasources' => [
+
+    'default' => [
+        // ... Default SQL Datasource
+    ],
+
+    'mongo_db' => [
+        'className' => 'CakeMonga\Database\MongoConnection',
+        'logger' => 'App\Logger\CustomMongoLogger
+    ]
+]
+
+$connection = ConnectionManager::get('mongo_db'); // Connection already has CustomMongoLogger!
+```
+
+Alternatively, you can set a custom logger class on the $connection class at runtime, but this must be BEFORE the `connect()` method is called, as the logger is registered with the stream context on connection.
+
+```php
+$mongodb = ConnectionManager::get('mongo_db');
+$secondary_logger = new SecondaryMongoLogger();
+$mongodb->logger($secondary_logger);
+$mongodb->logQueries(true);
+$connection = $mongodb->connect();
+```
