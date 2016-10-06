@@ -30,19 +30,21 @@ There are a few different ways to instantiate your logger.  If using the Connect
 
 ```php
 // In project_root/config/app.php: 
+[
+    'Datasources' => [
 
-'Datasources' => [
+        'default' => [
+            // ... Default SQL Datasource
+        ],
 
-    'default' => [
-        // ... Default SQL Datasource
-    ],
-
-    'mongo_db' => [
-        'className' => 'CakeMonga\Database\MongoConnection',
-        'logger' => 'App\Logger\CustomMongoLogger
+        'mongo_db' => [
+            'className' => 'CakeMonga\Database\MongoConnection',
+            'logger' => 'App\Logger\CustomMongoLogger
+        ]
     ]
-]
+];
 
+// In your application:
 $connection = ConnectionManager::get('mongo_db'); // Connection already has CustomMongoLogger!
 ```
 
