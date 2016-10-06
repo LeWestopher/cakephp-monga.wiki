@@ -30,7 +30,7 @@ There are a few different ways to instantiate your logger.  If using the Connect
 
 ```php
 // In project_root/config/app.php: 
-[
+$config = [
     'Datasources' => [
 
         'default' => [
