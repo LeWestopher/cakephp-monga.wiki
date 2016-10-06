@@ -62,7 +62,7 @@ $connection = $mongodb->connect();
 
 ## Defining Callbacks
 
-### onQuery
+### onQuery(array $server, $arguments, array $query_options)
 
 Defines a callback for whenever the MongoDB instance is queried.  
 
@@ -70,7 +70,7 @@ Official PHP documentation for this callback not available.
 
 #### Arguments
 
-**array $server**
+_array $server_
 An array containing the basic information about the server that was picked.
 
 | key              | value                                                              |
