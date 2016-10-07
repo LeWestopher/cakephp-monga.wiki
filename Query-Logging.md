@@ -12,7 +12,7 @@ class CustomMongoLogger extends MongoLogger
 }
 ```
 
-The MongoLogger has eight callback functions that can be overridden with custom behaviors to define how your logger works:
+The MongoLogger has five callback functions that can be overridden with custom behaviors to define how your logger works:
 
 ```php
 class MongoLogger
