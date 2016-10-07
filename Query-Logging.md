@@ -22,7 +22,6 @@ class MongoLogger
     public function onDelete(array $server, array $write_options, array $delete_options, array $protocol_options);
     public function onUpdate(array $server, array $write_options, array $update_options, array $protocol_options);
     public function onBatchInsert(array $server, array $write_options, array $batch, array $protocol_options);
-    public function onReply(array $server, array $message_headers, array $operation_headers);
 }
 ```
 
@@ -73,15 +72,16 @@ The MongoLogger class callbacks map to an array of callback functions defined by
 | onGetMore() *Not supported*          | log_getmore()        | [Documentation](http://php.net/manual/en/function.log-getmore.php)          |
 | onKillCursor() *Not supported*       | log_killcursor()     | [Documentation](http://php.net/manual/en/function.log-killcursor.php)       |
 
-## Extending Logger support for onGetMore and onKillCursor
+## Extended support for onReply, onGetMore and onKillCursor
 
-The logging callbacks for `log_getmore` and `log_killcursor` are not directly supported by this plugin, due to patchy support between Pecl Mongo versions, but it's extremely easy to add support for these callbacks.  You will need to extend the MongoLogger class and override the `getContext()` method to include these callbacks in your stream context:
+The logging callbacks for `log_getmore`, `log_reply`, and `log_killcursor` are not directly supported by this plugin, due to patchy support between Pecl Mongo versions, but it's extremely easy to add support for these callbacks.  You will need to extend the MongoLogger class and override the `getContext()` method to include these callbacks in your stream context:
 
 ```php
 class ExtendedLogger extends MongoLogger
 {
     public function onGetMore(array $server, array $info) {};
     public function onKillCursor(array $server, array $info) {};
+    public function onReply(array $server, array $message_headers, array $operation_headers) {};
 
     public function getContext()
     {
@@ -96,7 +96,8 @@ class ExtendedLogger extends MongoLogger
             'log_write_batch'   => [$this, 'onBatchInsert'],
             'log_query'         => [$this, 'onQuery'],
             'log_getmore'       => [$this, 'onGetMore'],
-            'log_killcursor'    => [$this, 'onKillCursor']
+            'log_killcursor'    => [$this, 'onKillCursor'],
+            'log_reply'         => [$this, 'onReply']
         ];
         return $context;
     }
