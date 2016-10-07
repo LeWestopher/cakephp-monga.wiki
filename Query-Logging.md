@@ -68,7 +68,7 @@ The MongoLogger class callbacks map to an array of callback functions defined by
 | onDelete()           | log_cmd_delete()     | [Documentation](http://php.net/manual/de/function.log-cmd-delete.php)       |
 | onUpdate()           | log_cmd_update()     | [Documentation](http://php.net/manual/de/function.log-cmd-update.php)       |
 | onBatchInsert()      | log_batchinsert()    | [Documentation](http://docs.php.net/manual/en/function.log-write-batch.php) |
-| onReply()            | log_reply()          | [Documentation](http://php.net/manual/en/function.log-reply.php)            |
+| onReply() *Not supported*            | log_reply()          | [Documentation](http://php.net/manual/en/function.log-reply.php)            |
 | onGetMore() *Not supported*          | log_getmore()        | [Documentation](http://php.net/manual/en/function.log-getmore.php)          |
 | onKillCursor() *Not supported*       | log_killcursor()     | [Documentation](http://php.net/manual/en/function.log-killcursor.php)       |
 
