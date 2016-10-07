@@ -3,6 +3,7 @@
 * Composer
 * CakePHP 3.x
 * PHP 5.4+
+* Pecl Mongo Extension (Not MongoDB extension)
 * MongoDB
 
 ### Installation
