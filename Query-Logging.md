@@ -23,8 +23,6 @@ class MongoLogger
     public function onUpdate(array $server, array $write_options, array $update_options, array $protocol_options);
     public function onBatchInsert(array $server, array $write_options, array $batch, array $protocol_options);
     public function onReply(array $server, array $message_headers, array $operation_headers);
-    public function onGetMore(array $server, array $info);
-    public function onKillCursor(array $server, array $info);
 }
 ```
 
@@ -72,5 +70,37 @@ The MongoLogger class callbacks map to an array of callback functions defined by
 | onUpdate()           | log_cmd_update()     | [Documentation](http://php.net/manual/de/function.log-cmd-update.php)       |
 | onBatchInsert()      | log_batchinsert()    | [Documentation](http://docs.php.net/manual/en/function.log-write-batch.php) |
 | onReply()            | log_reply()          | [Documentation](http://php.net/manual/en/function.log-reply.php)            |
-| onGetMore()          | log_getmore()        | [Documentation](http://php.net/manual/en/function.log-getmore.php)          |
-| onKillCursor()       | log_killcursor()     | [Documentation](http://php.net/manual/en/function.log-killcursor.php)       |
+| onGetMore() *Not supported*          | log_getmore()        | [Documentation](http://php.net/manual/en/function.log-getmore.php)          |
+| onKillCursor() *Not supported*       | log_killcursor()     | [Documentation](http://php.net/manual/en/function.log-killcursor.php)       |
+
+## Extending Logger support for onGetMore and onKillCursor
+
+The logging callbacks for `log_getmore` and `log_killcursor` are not directly supported by this plugin, due to patchy support between Pecl Mongo versions, but it's extremely easy to add support for these callbacks.  You will need to extend the MongoLogger class and override the `getContext()` method to include these callbacks in your stream context:
+
+```php
+class ExtendedLogger extends MongoLogger
+{
+    public function onGetMore(array $server, array $info) {};
+    public function onKillCursor(array $server, array $info) {};
+
+    public function getContext()
+    {
+        $context = [
+            'log_cmd_insert'    => [$this, 'onInsert'],
+            'log_cmd_delete'    => [$this, 'onDelete'],
+            'log_cmd_update'    => [$this, 'onUpdate'],
+            'log_insert'        => [$this, 'onInsert'],
+            'log_delete'        => [$this, 'onDelete'],
+            'log_update'        => [$this, 'onUpdate'],
+            'log_batchinsert'   => [$this, 'onBatchInsert'],
+            'log_write_batch'   => [$this, 'onBatchInsert'],
+            'log_query'         => [$this, 'onQuery'],
+            'log_getmore'       => [$this, 'onGetMore'],
+            'log_killcursor'    => [$this, 'onKillCursor']
+        ];
+        return $context;
+    }
+}
+```
+
+This will allow you to receive logging for these callbacks as well.
