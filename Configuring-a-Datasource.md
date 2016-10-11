@@ -104,4 +104,4 @@ By default, this library connects to the `mongodb://localhost:27017` DNS string.
 ],
 ```
 
-Now on to [Custom Collections and CollectionRegistry]().
+Now on to [Custom Collections and CollectionRegistry](https://github.com/LeWestopher/cakephp-monga/wiki/Collections-and-CollectionRegistry).
