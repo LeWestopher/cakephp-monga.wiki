@@ -83,3 +83,5 @@ Alternatively, if you need to swap back to the default namespace on the fly, you
 ```php
 CollectionRegistry::defaultNamespace();
 ```
+
+Now, on to [Query Logging](https://github.com/LeWestopher/cakephp-monga/wiki/Query-Logging).
