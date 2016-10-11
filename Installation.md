@@ -28,4 +28,4 @@ or you can use the following shell command to enable to plugin in your bootstrap
 bin/cake plugin load CakeMonga
 ```
 
-Now on to [Configuring a Datasource]().
+Now on to [Configuring a Datasource](https://github.com/LeWestopher/cakephp-monga/wiki/Configuring-a-Datasource).
