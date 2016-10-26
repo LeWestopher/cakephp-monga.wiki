@@ -84,4 +84,22 @@ Alternatively, if you need to swap back to the default namespace on the fly, you
 CollectionRegistry::defaultNamespace();
 ```
 
+### Setting the default connection for CollectionRegistry at runtime
+
+By default, when getting a Collection object using the registry, it injects the relevant MongoConnection object defined in your Datasources array with the `mongo_db` key.  You can alter the connection used by the CollectionRegistry at runtime by using the `setDefaultConnection()` method on the CollectionRegistry itself:
+
+```php
+use CakeMonga\MongoCollection\CollectionRegistry;
+
+// Connection is 'mongo_db' my default:
+$default = ConnectionRegistry::getDefaultConnection(); // returns 'mongo_db'
+
+// Let's set the default connection to 'alt_mongo_db':
+ConnectionRegistry::setDefaultConnection('alt_mongo_db');
+
+$new_default = ConnectionRegistry::getDefaultConnection(); // returns 'alt_mongo_db'
+```
+
+The CollectionRegistry will now create Collection objects with the 'alt_mongo_db' data source instead.
+
 Now, on to [Query Logging](https://github.com/LeWestopher/cakephp-monga/wiki/Query-Logging).
