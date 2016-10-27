@@ -104,7 +104,24 @@ The CollectionRegistry will now create Collection objects with the 'alt_mongo_db
 
 ### Events
 
-The Collection class has 9 different event hooks that can be tapped into to alter the execution of your collection's functionality.  
+The Collection class has 9 different event hooks that can be tapped into to alter the execution of your collection's functionality.  It is important to note that if you want to use an event to intercept an argument for changing before a method is run, such as altering a $document before saving to include timestamp values, you will need to update the argument DIRECTLY on the `$event->data[]` array.
+
+```php
+use CakeMonga\MongoCollection\BaseCollection;
+
+class CustomCollection extends BaseCollection
+{
+    public function beforeFind($event, $query, $fields, $findOne);
+    public function beforeSave($event, $document);
+    public function afterSave($event, $document)
+    public function beforeInsert($event, $data);
+    public function afterInsert($event, $results)
+    public function beforeUpdate($event, $values, $query)
+    public function afterUpdate($event, $document);
+    public function beforeRemove($event, $criteria);
+    public function afterRemove($event, $result, $criteria);
+}
+```
 
 #### beforeFind 
 
@@ -160,5 +177,40 @@ The Collection class has 9 different event hooks that can be tapped into to alte
 * $event - Event - The event object that is being handled by the event manager.
 * $result - boolean - Whether the remove was successful or not.
 * $criteria - Array - The where criteria for which documents are selected for removal.
+
+### Adding Additional Event Hooks
+
+You can add your own event hooks to your Mongo Collection in the same manner that you would with a regular Table class, by overriding the `implementedEvents()` method on your collection class:
+
+```php
+    public function implementedEvents()
+    {
+        $eventMap = [
+            'Model.beforeFind' => 'beforeFind', 
+            'Model.beforeSave' => 'beforeSave', 
+            'Model.afterSave' => 'afterSave', 
+            'Model.beforeInsert' => 'beforeInsert',
+            'Model.afterInsert' => 'afterInsert',
+            'Model.beforeUpdate' => 'beforeUpdate',
+            'Model.afterUpdate' => 'afterUpdate',
+            'Model.beforeRemove' => 'beforeRemove',
+            'Model.afterRemove' => 'afterRemove',
+            // Add
+            // Additional
+            // Event Listeners
+            // Here
+        ];
+        $events = [];
+
+        foreach ($eventMap as $event => $method) {
+            if (!method_exists($this, $method)) {
+                continue;
+            }
+            $events[$event] = $method;
+        }
+
+        return $events;
+    }
+```
 
 Now, on to [Query Logging](https://github.com/LeWestopher/cakephp-monga/wiki/Query-Logging).
