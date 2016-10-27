@@ -102,4 +102,63 @@ $new_default = ConnectionRegistry::getDefaultConnection(); // returns 'alt_mongo
 
 The CollectionRegistry will now create Collection objects with the 'alt_mongo_db' data source instead.
 
+### Events
+
+The Collection class has 9 different event hooks that can be tapped into to alter the execution of your collection's functionality.  
+
+#### beforeFind 
+
+* $event - Event - The event object that is being handled by the event manager.
+* $query - Array - The query passed into the `find()` or `findOne()` method.
+* $fields - Array - The selected fields passed into the find method.
+* $findOne - boolean - Whether the find method was `find()` or `findOne()`
+
+#### beforeSave
+
+* $event - Event - The event object that is being handled by the event manager.
+* $document - Array - The document being saved
+* $options - Array - The options array passed into the `save()` method
+
+#### afterSave
+
+* $event - Event - The event object that is being handled by the event manager.
+* $results - boolean - Whether or not the save was successful
+* $document - Array - The document that was saved
+* $options - Array - The options array passed into `save()`.
+
+#### beforeInsert
+
+* $event - Event - The event object that is being handled by the event manager.
+* $data - Array - The data to be inserted into the collection.
+
+#### afterInsert
+
+* $event - Event - The event object that is being handled by the event manager.
+* $ids - Array - An array of the MongoId objects of each inserted document.
+* $results - Array - The array of saved documents with id included
+
+#### beforeUpdate
+
+* $event - Event - The event object that is being handled by the event manager.
+* $values - Array - The update values being applied to the selected documents.
+* $query - Array - The query for which documents are being selected for update.
+
+#### afterUpdate
+
+* $event - Event - The event object that is being handled by the event manager.
+* $results - boolean - Whether the update was successful.
+* $query - Array - The query for which documents are being selected for update.
+* $values - Array - The update values to be applied to the selected documents.
+
+#### beforeRemove
+
+* $event - Event - The event object that is being handled by the event manager.
+* $criteria - Array - The where criteria for which documents are being selected for removal.
+
+#### afterRemove 
+
+* $event - Event - The event object that is being handled by the event manager.
+* $result - boolean - Whether the remove was successful or not.
+* $criteria - Array - The where criteria for which documents are selected for removal.
+
 Now, on to [Query Logging](https://github.com/LeWestopher/cakephp-monga/wiki/Query-Logging).
