@@ -1,7 +1,7 @@
 ### Table of Contents
 
 * [Installation](https://github.com/LeWestopher/cakephp-monga/wiki/Installation)
-* [Configuring a Datasource](https://github.com/LeWestopher/cakephp-monga/wiki/Configuring-a-Datasource)
+* [Configuring a Datasource](https://github.com/LeWestopher/cakephp-monga/wiki/Configuring-a-Datasource) 0.1.0+
 * [Accessing Collections](https://github.com/LeWestopher/cakephp-monga/wiki/Accessing-Collections) 0.2.0+
 * [Query Logging](https://github.com/LeWestopher/cakephp-monga/wiki/Query-Logging) 0.3.0+
 * [Roadmap and Contributors](https://github.com/LeWestopher/cakephp-monga/wiki/)
