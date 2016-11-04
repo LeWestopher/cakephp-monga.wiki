@@ -102,6 +102,22 @@ $new_default = ConnectionRegistry::getDefaultConnection(); // returns 'alt_mongo
 
 The CollectionRegistry will now create Collection objects with the 'alt_mongo_db' data source instead.
 
+### Behaviors
+
+The BaseCollection class allows for the usage of behaviors in the same manner as the Table class does.  The interface for modifying behaviors on the BaseCollection class is the same as the table class:
+
+```php
+class BaseCollection {
+    public function behaviors();
+    public function addBehavior($name, array $options = []);
+    public function removeBehavior($name);
+    public function hasBehavior($name);
+}
+```
+
+To create a behavior for a Collection, instead of extending the `Behavior` class, you will instead extend the `MongoBehavior` class.  The primary difference between these two classes is that Behavior is tied intrinsically to a Table object and the MongoBehavior class is tied intrinsically to a BaseCollection object.
+
+The MongoBehavior class provides the same functionality to a BaseCollection as a Behavior class would to a Table object.  This includes defining additional implemented events, mixin methods, as well as custom finders on the BaseCollection class itself.
 ### Events
 
 The Collection class has 9 different event hooks that can be tapped into to alter the execution of your collection's functionality.  It is important to note that if you want to use an event to intercept an argument for changing before a method is run, such as altering a $document before saving to include timestamp values, you will need to update the argument DIRECTLY on the `$event->data[]` array.
